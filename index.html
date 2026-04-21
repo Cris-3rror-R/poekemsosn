@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Battle Game</title>
+    <meta name="description" content="Juego de batallas Pokémon con tienda y combates automáticos.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stadium-bg"></div>
+    
+    <main class="app-container">
+        
+        <!-- HEADER GLOBAL (Dinero y Equipo) -->
+        <header id="global-header">
+            <div class="header-content">
+                <div class="player-economy">
+                    <span class="coin-icon">💰</span>
+                    <span id="player-coins">1000</span>
+                </div>
+                <h1>Pokémon Battle</h1>
+                <div class="player-team-preview">
+                    <span id="team-count">0/5</span> Equipados
+                    <div id="header-team-icons" class="team-icons-container">
+                        <!-- Iconos miniatura aquí -->
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PANTALLA 1: TIENDA -->
+        <section id="view-shop" class="view-section">
+            <div class="controls shop-controls">
+                <button id="refresh-shop-btn" class="primary-btn">
+                    <span class="btn-text">Generar Nuevos (Gratis)</span>
+                </button>
+                <button id="go-to-opponents-btn" class="secondary-btn" disabled>
+                    <span class="btn-text">Ir a Combatir</span>
+                </button>
+            </div>
+            
+            <div id="shop-loading" class="hidden loading-state">
+                <div class="spinner"></div>
+                <p>Buscando Pokémon salvajes...</p>
+            </div>
+
+            <div id="shop-container" class="grid-layout">
+                <!-- Shop cards go here -->
+            </div>
+        </section>
+
+        <!-- PANTALLA 2: SELECCIÓN DE OPONENTES -->
+        <section id="view-opponents" class="view-section hidden">
+            <h2 class="section-title">Selecciona un Oponente</h2>
+            
+            <div id="opponents-loading" class="hidden loading-state">
+                <div class="spinner"></div>
+                <p>Buscando rivales...</p>
+            </div>
+
+            <div id="opponents-list" class="opponents-grid">
+                <!-- Opponent cards go here -->
+            </div>
+            
+            <div class="controls mt-4">
+                <button id="back-to-shop-btn" class="primary-btn">Volver a la Tienda</button>
+            </div>
+        </section>
+
+        <!-- PANTALLA 3: COMBATE 1v1 -->
+        <section id="view-battle" class="view-section hidden">
+            <div class="battle-arena">
+                <!-- Jugador -->
+                <div class="combatant player-side">
+                    <div class="hud">
+                        <div class="hud-info">
+                            <span id="player-active-name" class="pkm-name">-</span>
+                            <span id="player-active-level" class="pkm-level">Lv. -</span>
+                        </div>
+                        <div class="hp-bar-bg">
+                            <div id="player-hp-bar" class="hp-bar-fill"></div>
+                        </div>
+                        <div class="hp-text"><span id="player-hp-current">0</span> / <span id="player-hp-max">0</span></div>
+                    </div>
+                    <div class="sprite-container">
+                        <img id="player-active-sprite" src="" alt="" class="combat-sprite">
+                        <div id="player-damage-text" class="damage-text"></div>
+                    </div>
+                    <div id="player-team-bench" class="team-bench">
+                        <!-- Bolas/Iconos del resto del equipo -->
+                    </div>
+                </div>
+
+                <div class="vs-badge">VS</div>
+
+                <!-- Oponente -->
+                <div class="combatant opponent-side">
+                    <div class="hud">
+                        <div class="hud-info">
+                            <span id="opponent-active-name" class="pkm-name">-</span>
+                            <span id="opponent-active-level" class="pkm-level">Lv. -</span>
+                        </div>
+                        <div class="hp-bar-bg">
+                            <div id="opponent-hp-bar" class="hp-bar-fill"></div>
+                        </div>
+                        <div class="hp-text"><span id="opponent-hp-current">0</span> / <span id="opponent-hp-max">0</span></div>
+                    </div>
+                    <div class="sprite-container">
+                        <img id="opponent-active-sprite" src="" alt="" class="combat-sprite">
+                        <div id="opponent-damage-text" class="damage-text"></div>
+                    </div>
+                    <div id="opponent-team-bench" class="team-bench">
+                        <!-- Bolas/Iconos del resto del equipo -->
+                    </div>
+                </div>
+            </div>
+            <div class="battle-log">
+                <p id="battle-message">¡El combate está a punto de comenzar!</p>
+            </div>
+        </section>
+
+        <!-- PANTALLA 4: RESULTADO -->
+        <section id="view-result" class="view-section hidden">
+            <div class="result-modal">
+                <h2 id="result-title">¡Victoria!</h2>
+                <p id="result-message">Has derrotado al equipo rival.</p>
+                <div class="controls">
+                    <button id="next-opponent-btn" class="secondary-btn hidden">Siguiente Oponente</button>
+                    <button id="return-shop-btn" class="primary-btn">Volver a la Tienda</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <canvas id="confetti-canvas" class="hidden"></canvas>
+    <div id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
